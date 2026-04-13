@@ -1,0 +1,15 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script:
+    - docker build -t myapp .
+    - docker tag myapp <aws_account>.dkr.ecr.region.amazonaws.com/myapp
+    - docker push <aws_account>.dkr.ecr.region.amazonaws.com/myapp
+
+deploy:
+  stage: deploy
+  script:
+    - docker run -d -p 80:80 myapp
